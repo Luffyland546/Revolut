@@ -1,6 +1,6 @@
 # Revolut Customer Operations & Escalation Governance
 
-Decision-support prototype built for the MSc in FinTech module *Leadership, Organisational Culture and Human Factors in FinTech (H9LOCHFFT)*.
+Decision-support prototype built for the MSc in FinTech module *Leadership, Organisational Culture and Human Factors in FinTech*.
 
 ## Dataset & Reproduction
 - **Source:** Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database (`complaints.csv`)
