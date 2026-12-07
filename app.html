@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision View | Head of Customer Operations — Revolut</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151a24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --ok: #10b981;
+      --border: #263042;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 1.25rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    nav a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .hidden-box {
+      border: 2px solid var(--warn);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .big-num { font-size: 2rem; font-weight: 800; margin: 0.25rem 0; }
+    .warn-text { color: var(--warn); }
+    .ok-text { color: var(--ok); }
+    .provenance {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: #0f131b;
+      padding: 0.65rem;
+      border-radius: 6px;
+      margin-top: 0.75rem;
+      font-family: monospace;
+      word-break: break-word;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.55rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    label { display: block; font-size: 0.85rem; margin: 0.75rem 0 0.25rem; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f131b;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0b0e14;
+      font-weight: 700;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .trace-item {
+      background: #0f131b;
+      border-left: 3px solid var(--ok);
+      padding: 0.75rem;
+      margin-top: 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .sim-banner {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .sim-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .error-msg {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">&larr; Back to Landing Page</a>
+      <span style="font-size:0.82rem; color:var(--muted);">Decision Owner: Head of Customer Operations &amp; Escalations (Revolut)</span>
+    </nav>
+
+    <div id="load-error" class="error-msg">
+      Unable to load <code>summary.json</code>. Ensure <code>summary.json</code> is in the same directory and served over HTTP/HTTPS (such as GitHub Pages or VS Code Live Server).
+    </div>
+
+    <h1>Operational Decision View: Human Escalation vs. Automated Closure</h1>
+    <p class="subtitle">
+      <strong>Decision Under Review:</strong> Reallocate 20% of Tier-1 support and compliance analyst capacity to a dedicated Human Escalation &amp; Frozen-Account Desk, accepting a modest reduction in headline first-response SLA speed to eliminate unresolved bot loops.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Headline SLA Metric (Current Arrangement)</h2>
+        <div class="big-num ok-text" id="headline-timely">--%</div>
+        <p>Sector "Timely Response" rate across 201,565 digital money-transfer complaints (Revolut slice: <strong id="rev-timely">--%</strong>).</p>
+        <div class="provenance" id="prov-headline">Loading provenance...</div>
+      </div>
+
+      <div class="card hidden-box">
+        <h2 class="warn-text">THE HIDDEN FIGURE (What Current Dashboards Hide)</h2>
+        <div class="big-num warn-text" id="hidden-lock-expl">--%</div>
+        <p>
+          <strong>Account-Lock Closure Without Relief:</strong> 7,004 of 8,819 frozen/locked-account cases closed solely with a written explanation. Only <strong id="lock-relief">--%</strong> received monetary relief (vs. <strong id="nonlock-relief">--%</strong> for non-lock issues). At Revolut, <strong id="rev-expl">--%</strong> of complaints closed with explanation only.
+        </p>
+        <div class="provenance" id="prov-hidden">Loading provenance...</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2>What-If Staffing Simulator (Clearly Labelled Simulation)</h2>
+      <div class="sim-banner">
+        SIMULATED PROJECTION: Interactive sensitivity model for board decision-making; baseline counts come directly from <code>summary.json</code>.
+      </div>
+      <div class="sim-controls">
+        <label for="realloc-slider" style="margin:0;">Tier-1 Capacity Reallocated to Human Escalation Desk: <strong id="realloc-val">20%</strong></label>
+        <input type="range" id="realloc-slider" min="0" max="40" step="5" value="20" style="max-width:260px;" />
+      </div>
+      <p style="margin-top:0.75rem; font-size:0.9rem;" id="sim-output"></p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Scale Trend: Account-Lock Surge (2017–2026)</h2>
+        <p style="font-size:0.8rem; color:var(--muted);">Privacy protection active: any non-zero cohort with n &lt; 3 is suppressed.</p>
+        <table>
+          <thead>
+            <tr><th>Year</th><th>Total Filtered</th><th>Lock Cases</th><th>Explanation-Only %</th></tr>
+          </thead>
+          <tbody id="trend-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Revolut Slice Breakdown (n = 160)</h2>
+        <p style="font-size:0.8rem; color:var(--muted);">Top reported issues in CFPB dataset (cohorts n &lt; 3 suppressed).</p>
+        <table>
+          <thead>
+            <tr><th>Issue Category</th><th>Count</th></tr>
+          </thead>
+          <tbody id="rev-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h2>Stakeholder Voice Route: Frozen-Account Escalation &amp; Bot-Override Log</h2>
+      <div class="sim-banner">
+        SIMULATED PROTOTYPE VOICE ROUTE: Submissions are stored locally in your browser (<code>localStorage</code>) with a visible audit trace ID so affected customers and Tier-1 agents can flag unresolved holds without auto-closure.
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.5rem;">
+        <strong>Visibility Governance:</strong> Traces remain visible to the submitter (via Trace ID) and the Head of Customer Operations &amp; Escalations—never auto-closed by Tier-1 SLA timers.
+      </p>
+
+      <form id="voice-form">
+        <label for="role">Your Role</label>
+        <select id="role" required>
+          <option value="Affected Customer (Account/Funds Restricted)">Affected Customer (Account/Funds Restricted)</option>
+          <option value="Tier-1 Support / Compliance Analyst (Bot Override)">Tier-1 Support / Compliance Analyst (Bot Override)</option>
+        </select>
+
+        <label for="language-pref">Preferred Support Language / Accessibility Need</label>
+        <select id="language-pref">
+          <option value="Standard English">Standard English</option>
+          <option value="Plain-Language / Non-Native English Support">Plain-Language / Non-Native English Support</option>
+          <option value="Alternative ID / Expatriate Documentation Review">Alternative ID / Expatriate Documentation Review</option>
+        </select>
+
+        <label for="concern">Describe the Account Hold or Automated Closure Issue (Do not enter account numbers or PII)</label>
+        <textarea id="concern" rows="3" placeholder="e.g., Funds held for 14 days after automated check; received two identical bot explanations..." required></textarea>
+
+        <button type="submit">Submit Escalation &amp; Generate Audit Trace</button>
+      </form>
+
+      <div id="trace-list" style="margin-top:1rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    async function loadDashboard() {
+      try {
+        const res = await fetch("summary.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const m = data.metadata;
+        const h = data.headline_vs_hidden;
+        const r = data.revolut_slice;
+
+        document.getElementById("headline-timely").textContent = h.headline_timely_response_pct + "%";
+        document.getElementById("rev-timely").textContent = r.timely_pct + "%";
+        document.getElementById("prov-headline").textContent =
+          `File: ${m.source_file} | Filter: ${m.filter_rule} | Period: ${m.date_range} | N = ${m.filtered_row_count.toLocaleString()}`;
+
+        document.getElementById("hidden-lock-expl").textContent = h.hidden_figure_lock_explanation_only_pct + "%";
+        document.getElementById("lock-relief").textContent = h.lock_monetary_relief_pct + "%";
+        document.getElementById("nonlock-relief").textContent = h.non_lock_monetary_relief_pct + "%";
+        document.getElementById("rev-expl").textContent = r.explanation_only_pct + "%";
+        document.getElementById("prov-hidden").textContent =
+          `File: ${m.source_file} | Filter: ${m.filter_rule} AND lock_regex (n = ${h.account_lock_total_cases.toLocaleString()}) | Period: ${m.date_range}`;
+
+        const tbody = document.getElementById("trend-body");
+        data.yearly_trends.forEach(row => {
+          const lockDisplay = (row.lock_cases > 0 && row.lock_cases < 3)
+            ? "<3 (Suppressed)"
+            : row.lock_cases.toLocaleString();
+          tbody.innerHTML += `<tr><td>${row.Year}</td><td>${row.total.toLocaleString()}</td><td>${lockDisplay}</td><td>${row.explanation_only_rate}%</td></tr>`;
+        });
+
+        const revBody = document.getElementById("rev-body");
+        r.top_issues.forEach(item => {
+          const cnt = item.count < 3 ? "<3 (Suppressed)" : item.count;
+          revBody.innerHTML += `<tr><td>${item.issue}</td><td>${cnt}</td></tr>`;
+        });
+
+        const slider = document.getElementById("realloc-slider");
+        const valLabel = document.getElementById("realloc-val");
+        const simOut = document.getElementById("sim-output");
+        function updateSim() {
+          const pct = Number(slider.value);
+          valLabel.textContent = pct + "%";
+          const estLoopsCut = Math.round(h.lock_explanation_only_count * (pct * 0.015));
+          const estTimely = (h.headline_timely_response_pct - (pct * 0.08)).toFixed(2);
+          simOut.innerHTML = `At <strong>${pct}% reallocation</strong>: Projected Headline Timely SLA adjusts from 98.29% to <strong>${estTimely}%</strong>, while resolving an estimated <strong>${estLoopsCut.toLocaleString()}</strong> automated explanation-only lock loops via human review.`;
+        }
+        slider.addEventListener("input", updateSim);
+        updateSim();
+      } catch (err) {
+        document.getElementById("load-error").style.display = "block";
+      }
+    }
+
+    function renderTraces() {
+      const list = document.getElementById("trace-list");
+      const traces = JSON.parse(localStorage.getItem("revolut_escalation_traces") || "[]");
+      if (traces.length === 0) {
+        list.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">No escalation traces logged in this browser session yet.</p>`;
+        return;
+      }
+      list.innerHTML = traces.map(t => `
+        <div class="trace-item">
+          <strong>Trace ID: ${t.id}</strong> &bull; <span style="color:var(--muted);">${t.timestamp}</span><br/>
+          <em>${t.role}</em> | Access Need: ${t.lang}<br/>
+          ${t.concern}
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("voice-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const traces = JSON.parse(localStorage.getItem("revolut_escalation_traces") || "[]");
+      const id = "REV-ESC-" + Math.floor(100000 + Math.random() * 900000);
+      traces.unshift({
+        id,
+        timestamp: new Date().toISOString(),
+        role: document.getElementById("role").value,
+        lang: document.getElementById("language-pref").value,
+        concern: document.getElementById("concern").value.replace(/</g, "&lt;")
+      });
+      localStorage.setItem("revolut_escalation_traces", JSON.stringify(traces));
+      document.getElementById("concern").value = "";
+      renderTraces();
+    });
+
+    loadDashboard();
+    renderTraces();
+  </script>
+</body>
+</html>

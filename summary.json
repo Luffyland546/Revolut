@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "source_file": "complaints.csv",
+    "publisher": "Consumer Financial Protection Bureau (CFPB)",
+    "url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+    "licence": "Public Domain (CC0 1.0)",
+    "processed_date": "2026-12-07",
+    "raw_row_count": 19686396,
+    "filter_rule": "Product == 'Money transfer, virtual currency, or money service'",
+    "filtered_row_count": 201565,
+    "revolut_specific_rows": 160,
+    "date_range": "2017 - 2026"
+  },
+  "headline_vs_hidden": {
+    "headline_timely_response_pct": 98.29,
+    "hidden_figure_lock_explanation_only_pct": 79.42,
+    "account_lock_total_cases": 8819,
+    "account_lock_share_pct": 4.38,
+    "lock_timely_pct": 97.79,
+    "lock_monetary_relief_pct": 3.63,
+    "non_lock_monetary_relief_pct": 6.22,
+    "lock_explanation_only_count": 7004,
+    "lock_non_monetary_relief_count": 1248,
+    "lock_monetary_relief_count": 320,
+    "lock_in_progress_count": 225,
+    "lock_untimely_count": 22
+  },
+  "revolut_slice": {
+    "total_complaints": 160,
+    "timely_pct": 98.75,
+    "lock_cases": 15,
+    "lock_share_pct": 9.38,
+    "explanation_only_pct": 87.5,
+    "top_issues": [
+      {
+        "issue": "Fraud or scam",
+        "count": 47
+      },
+      {
+        "issue": "Other transaction problem",
+        "count": 33
+      },
+      {
+        "issue": "Trouble accessing funds in your mobile or digital wallet",
+        "count": 15
+      },
+      {
+        "issue": "Unauthorized transactions or other transaction problem",
+        "count": 15
+      },
+      {
+        "issue": "Money was not available when promised",
+        "count": 13
+      }
+    ]
+  },
+  "yearly_trends": [
+    {
+      "Year": 2017,
+      "total": 3265,
+      "lock_cases": 0,
+      "explanation_only_rate": 86.31
+    },
+    {
+      "Year": 2018,
+      "total": 5430,
+      "lock_cases": 0,
+      "explanation_only_rate": 86.89
+    },
+    {
+      "Year": 2019,
+      "total": 5082,
+      "lock_cases": 0,
+      "explanation_only_rate": 83.35
+    },
+    {
+      "Year": 2020,
+      "total": 8306,
+      "lock_cases": 0,
+      "explanation_only_rate": 84.38
+    },
+    {
+      "Year": 2021,
+      "total": 13896,
+      "lock_cases": 0,
+      "explanation_only_rate": 82.53
+    },
+    {
+      "Year": 2022,
+      "total": 13534,
+      "lock_cases": 0,
+      "explanation_only_rate": 85.55
+    },
+    {
+      "Year": 2023,
+      "total": 13749,
+      "lock_cases": 440,
+      "explanation_only_rate": 87.58
+    },
+    {
+      "Year": 2024,
+      "total": 16751,
+      "lock_cases": 1366,
+      "explanation_only_rate": 86.74
+    },
+    {
+      "Year": 2025,
+      "total": 84619,
+      "lock_cases": 3038,
+      "explanation_only_rate": 95.93
+    },
+    {
+      "Year": 2026,
+      "total": 36933,
+      "lock_cases": 3975,
+      "explanation_only_rate": 79.59
+    }
+  ]
+}

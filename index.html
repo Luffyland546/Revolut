@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revolut Customer Operations | Human Escalation Desk Initiative</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151a24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #263042;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.75rem; }
+    .audience { color: var(--muted); font-size: 0.92rem; }
+    .intro { margin-bottom: 1.5rem; font-size: 1rem; }
+    .claims { display: grid; gap: 1rem; margin: 1.75rem 0; }
+    .claim-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .claim-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .claim-source {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      font-family: monospace;
+    }
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .cta-box h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .cta-box p { color: var(--muted); font-size: 0.92rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0e14;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Revolut Customer Operations &amp; Escalations Proposal</span>
+      <h1>Replacing Automated Closure Loops with Human Hold-Review</h1>
+      <p class="audience">
+        <strong>Intended Readers:</strong> Revolut retail customers experiencing account or fund-access holds, and Tier-1 Customer Support &amp; Financial Crime Analysts.
+      </p>
+    </header>
+
+    <p class="intro">
+      Automated anti-fraud and AML screening keeps headline response times fast, but complex account freezes require human judgment rather than repetitive template closures. Our proposed <strong>Human Escalation &amp; Hold-Review Desk</strong> reallocates 20% of Tier-1 operational capacity to review unresolved fund-access holds directly.
+    </p>
+
+    <section class="claims" aria-label="Sourced Operational Evidence">
+      <div class="claim-card">
+        <div class="claim-num">79.42% Closed With Explanation Only</div>
+        <p>Across 8,819 digital money-transfer account-lock and access-hold complaints, nearly four in five were closed solely with a written explanation rather than monetary or account remediation.</p>
+        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, Product == "Money transfer, virtual currency, or money service", 2017–2026, n = 8,819 lock cases).</div>
+      </div>
+
+      <div class="claim-card">
+        <div class="claim-num">9.38% Revolut Fund-Access Share</div>
+        <p>Of 160 Revolut complaints in the CFPB dataset, 15 (9.38%) cited trouble accessing funds in a mobile or digital wallet—more than double the 4.38% sector account-lock rate.</p>
+        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, Company filter: "REVOLUT", n = 160 rows, 2017–2026).</div>
+      </div>
+
+      <div class="claim-card">
+        <div class="claim-num">3,975 Account-Lock Cases in 2026</div>
+        <p>Sector-wide account-lock complaints rose from 0 recorded cases in 2017–2022 to 3,975 cases in 2026, showing that automated freeze friction scales rapidly with user growth.</p>
+        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, 2017–2026 yearly aggregation, N = 201,565 filtered rows).</div>
+      </div>
+    </section>
+
+    <div class="cta-box">
+      <h2>Inspect the Evidence &amp; Raise an Escalation Trace</h2>
+      <p>Review the decision dashboard, inspect the hidden metric behind headline SLA scores, or log a human hold-review request.</p>
+      <a href="app.html" class="btn">Open Decision View &amp; Escalation Route &rarr;</a>
+    </div>
+
+    <footer>
+      Governance prototype built from open CFPB public-domain data (CC0 1.0). Operational staffing projections are clearly labelled simulations for executive review.
+    </footer>
+  </div>
+</body>
+</html>
