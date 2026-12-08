@@ -3,136 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Revolut Customer Operations | Human Escalation Desk Initiative</title>
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #151a24;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #263042;
+  <title>Revolut | Human Escalation &amp; Hold-Review Proposal</title>
+  <!-- Load Tailwind CSS and Inter Font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            revblue: '#0075EB',
+            revdark: '#0F172A',
+            revlight: '#F8FAFC'
+          }
+        }
+      }
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 1.5rem;
-    }
-    .container { max-width: 780px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.75rem;
-    }
-    .tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-    h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.75rem; }
-    .audience { color: var(--muted); font-size: 0.92rem; }
-    .intro { margin-bottom: 1.5rem; font-size: 1rem; }
-    .claims { display: grid; gap: 1rem; margin: 1.75rem 0; }
-    .claim-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-    }
-    .claim-num {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-    .claim-source {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.6rem;
-      font-family: monospace;
-    }
-    .cta-box {
-      background: var(--card);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-      margin-top: 2rem;
-    }
-    .cta-box h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .cta-box p { color: var(--muted); font-size: 0.92rem; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #0b0e14;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 0.85rem 1.5rem;
-      border-radius: 8px;
-      margin-top: 1rem;
-      font-size: 1rem;
-    }
-    .btn:hover { opacity: 0.92; }
-    footer {
-      margin-top: 2.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-  </style>
+  </script>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <span class="tag">Revolut Customer Operations &amp; Escalations Proposal</span>
-      <h1>Replacing Automated Closure Loops with Human Hold-Review</h1>
-      <p class="audience">
-        <strong>Intended Readers:</strong> Revolut retail customers experiencing account or fund-access holds, and Tier-1 Customer Support &amp; Financial Crime Analysts.
-      </p>
+<body class="bg-revlight text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Sticky Executive Navigation Bar -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Custom Inline SVG Brand Emblem -->
+        <div class="w-9 h-9 rounded-xl bg-revdark text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          R
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-base">Revolut</span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-revblue border border-blue-200">
+              Target Firm
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-none mt-0.5">Customer Operations &amp; Escalations Governance</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="index.html" class="text-xs sm:text-sm font-bold text-revblue border-b-2 border-revblue py-1">
+          Overview
+        </a>
+        <a href="app.html" class="inline-flex items-center gap-1.5 bg-revdark hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>Decision View</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Hero Section with Custom SVG Workflow Illustration -->
+    <header class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm mb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-revblue border border-blue-200 mb-4">
+            <span class="w-2 h-2 rounded-full bg-revblue"></span>
+            Revolut Digital Banking &amp; Wallet Operations Proposal
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight mb-4">
+            Replacing Automated Closure Loops with <span class="text-revblue">Human Hold-Review</span> at Revolut
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+            Automated anti-fraud and AML screening keeps headline response speeds high, but complex account freezes require human judgment—not repetitive template closures. Our proposed <strong class="text-slate-900">Human Escalation &amp; Hold-Review Desk</strong> reallocates <strong class="text-revblue">20% of Tier-1 operational capacity</strong> to review unresolved fund-access holds directly.
+          </p>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700">
+            <strong class="text-slate-900">Intended Readers:</strong> Revolut retail customers experiencing account or fund-access holds, and Tier-1 Customer Support &amp; Financial Crime Analysts.
+          </div>
+        </div>
+
+        <!-- Custom Inline SVG Illustration: Automated Loop vs Human Escalation -->
+        <div class="lg:col-span-5 flex justify-center">
+          <svg viewBox="0 0 360 270" class="w-full max-w-sm h-auto" role="img" aria-label="Illustration contrasting automated bot closure loops with human hold review">
+            <defs>
+              <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFF6FF"/>
+                <stop offset="100%" stop-color="#F8FAFC"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="344" height="254" rx="20" fill="url(#cardGrad)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+            <!-- Top Box: Automated Bot Loop -->
+            <rect x="28" y="28" width="304" height="84" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+            <circle cx="62" cy="70" r="20" fill="#FEF3C7"/>
+            <!-- Bot Icon -->
+            <rect x="52" y="61" width="20" height="16" rx="4" fill="#D97706"/>
+            <circle cx="58" cy="68" r="2" fill="#FFFFFF"/>
+            <circle cx="66" cy="68" r="2" fill="#FFFFFF"/>
+            <line x1="62" y1="55" x2="62" y2="61" stroke="#D97706" stroke-width="2"/>
+            <text x="94" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Current State: Automated Triage</text>
+            <text x="94" y="76" font-family="Inter, sans-serif" font-size="11" fill="#475569">98.29% Timely SLA, but 79.42% of</text>
+            <text x="94" y="91" font-family="Inter, sans-serif" font-size="11" fill="#B45309" font-weight="600">account locks close with explanation only</text>
+
+            <!-- Arrow Down -->
+            <line x1="180" y1="116" x2="180" y2="146" stroke="#0075EB" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="174,144 186,144 180,153" fill="#0075EB"/>
+
+            <!-- Bottom Box: Human Escalation Desk -->
+            <rect x="28" y="156" width="304" height="86" rx="14" fill="#FFFFFF" stroke="#0075EB" stroke-width="2"/>
+            <circle cx="62" cy="199" r="20" fill="#DBEAFE"/>
+            <!-- Human Specialist Icon -->
+            <circle cx="62" cy="193" r="6" fill="#0075EB"/>
+            <path d="M51 209 C51 202, 73 202, 73 209" fill="#0075EB"/>
+            <text x="94" y="186" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Proposed: 20% Human Hold Desk</text>
+            <text x="94" y="204" font-family="Inter, sans-serif" font-size="11" fill="#475569">Dedicated specialist review for holds &gt;72h</text>
+            <text x="94" y="219" font-family="Inter, sans-serif" font-size="11" fill="#0075EB" font-weight="600">Auditable Trace IDs &amp; Bot-Override Route</text>
+          </svg>
+        </div>
+      </div>
     </header>
 
-    <p class="intro">
-      Automated anti-fraud and AML screening keeps headline response times fast, but complex account freezes require human judgment rather than repetitive template closures. Our proposed <strong>Human Escalation &amp; Hold-Review Desk</strong> reallocates 20% of Tier-1 operational capacity to review unresolved fund-access holds directly.
-    </p>
-
-    <section class="claims" aria-label="Sourced Operational Evidence">
-      <div class="claim-card">
-        <div class="claim-num">79.42% Closed With Explanation Only</div>
-        <p>Across 8,819 digital money-transfer account-lock and access-hold complaints, nearly four in five were closed solely with a written explanation rather than monetary or account remediation.</p>
-        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, Product == "Money transfer, virtual currency, or money service", 2017–2026, n = 8,819 lock cases).</div>
+    <!-- Visual Comparison Strip (Headline vs Reality) -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">
+        <span>The Operational Gap in Digital Money Transfers (2017–2026)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Goodhart's Law Alert</span>
       </div>
-
-      <div class="claim-card">
-        <div class="claim-num">9.38% Revolut Fund-Access Share</div>
-        <p>Of 160 Revolut complaints in the CFPB dataset, 15 (9.38%) cited trouble accessing funds in a mobile or digital wallet—more than double the 4.38% sector account-lock rate.</p>
-        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, Company filter: "REVOLUT", n = 160 rows, 2017–2026).</div>
-      </div>
-
-      <div class="claim-card">
-        <div class="claim-num">3,975 Account-Lock Cases in 2026</div>
-        <p>Sector-wide account-lock complaints rose from 0 recorded cases in 2017–2022 to 3,975 cases in 2026, showing that automated freeze friction scales rapidly with user growth.</p>
-        <div class="claim-source">Source: CFPB Consumer Complaint Database (complaints.csv, 2017–2026 yearly aggregation, N = 201,565 filtered rows).</div>
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1.5">
+            <span class="text-slate-700">Headline "Timely Response" SLA Rate (Sector)</span>
+            <span class="text-emerald-600 font-extrabold">98.29%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div class="bg-emerald-500 h-3 rounded-full" style="width: 98.29%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1.5">
+            <span class="text-slate-700">Account-Lock Cases Closed With Explanation Only (No Relief)</span>
+            <span class="text-amber-600 font-extrabold">79.42%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div class="bg-amber-500 h-3 rounded-full" style="width: 79.42%"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="cta-box">
-      <h2>Inspect the Evidence &amp; Raise an Escalation Trace</h2>
-      <p>Review the decision dashboard, inspect the hidden metric behind headline SLA scores, or log a human hold-review request.</p>
-      <a href="app.html" class="btn">Open Decision View &amp; Escalation Route &rarr;</a>
-    </div>
+    <!-- Three Sourced Operational Evidence Cards -->
+    <section class="mb-10" aria-label="Sourced Operational Evidence">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Three Verified CFPB Evidence Pillars</h2>
+        <span class="text-xs font-mono text-slate-400">Public Domain CC0 1.0 &bull; N = 201,565</span>
+      </div>
 
-    <footer>
-      Governance prototype built from open CFPB public-domain data (CC0 1.0). Operational staffing projections are clearly labelled simulations for executive review.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Claim 1 -->
+        <div class="bg-white border border-slate-200 hover:border-blue-400 transition rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-bold mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div class="text-3xl font-extrabold text-amber-600 mb-1">79.42%</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Closed With Explanation Only</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Across 8,819 digital money-transfer account-lock and access-hold complaints, nearly four in five were closed solely with a written explanation rather than tangible relief.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500">
+            Source: CFPB complaints.csv, Product == "Money transfer, virtual currency, or money service" (2017–2026, n = 8,819).
+          </div>
+        </div>
+
+        <!-- Claim 2 -->
+        <div class="bg-white border border-slate-200 hover:border-blue-400 transition rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-50 text-revblue font-bold mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            </div>
+            <div class="text-3xl font-extrabold text-revblue mb-1">9.38%</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Revolut Fund-Access Share</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Of 160 Revolut complaints in the CFPB dataset, 15 (9.38%) cited trouble accessing funds in a mobile or digital wallet—more than double the 4.38% sector rate.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500">
+            Source: CFPB complaints.csv, Company filter: "REVOLUT" (n = 160 rows, 2017–2026).
+          </div>
+        </div>
+
+        <!-- Claim 3 -->
+        <div class="bg-white border border-slate-200 hover:border-blue-400 transition rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-bold mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </div>
+            <div class="text-3xl font-extrabold text-indigo-600 mb-1">3,975</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Account-Lock Cases in 2026</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Sector-wide account-lock complaints rose from 0 recorded cases in 2017–2022 to 3,975 cases in 2026, showing that automated freeze friction scales rapidly with user growth.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500">
+            Source: CFPB complaints.csv, 2017–2026 yearly aggregation (N = 201,565 filtered rows).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Call to Action -->
+    <section class="bg-gradient-to-r from-revdark to-slate-800 text-white rounded-3xl p-6 sm:p-10 text-center shadow-md">
+      <h2 class="text-xl sm:text-2xl font-extrabold mb-2">Inspect the Interactive Revolut Decision View</h2>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-6">
+        Explore interactive trend charts, test the 20% staff reallocation simulator, inspect the hidden metric behind headline SLA scores, or log a human hold-review trace.
+      </p>
+      <a href="app.html" class="inline-flex items-center justify-center gap-2 bg-revblue hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl text-base transition shadow-lg">
+        <span>Open Decision View &amp; Escalation Route</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>Revolut Operational Governance Prototype &bull; Open CFPB Data (CC0 1.0).</span>
+      <span>Staffing projections are clearly labelled simulations for executive review.</span>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
