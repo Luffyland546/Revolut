@@ -4,298 +4,288 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Decision View | Revolut Customer Operations &amp; Escalations</title>
-  <!-- Load Tailwind CSS, Inter Font, and Chart.js -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            revblue: '#0075EB',
-            revdark: '#0F172A',
-            revlight: '#F8FAFC'
-          }
-        }
-      }
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-  </script>
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .hidden-box {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .provenance {
+      font-size: 0.74rem;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-word;
+    }
+  </style>
 </head>
-<body class="bg-revlight text-slate-900 font-sans antialiased">
-
-  <!-- Sticky Executive Navigation Bar -->
-  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+<body class="antialiased">
+  <!-- Sticky Unified Navbar -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="w-9 h-9 rounded-xl bg-revdark text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-black text-lg tracking-tight">
           R
-        </a>
+        </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-slate-900 tracking-tight text-base">Revolut</span>
-            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-revblue border border-blue-200">
+            <span class="font-bold text-slate-900 text-base">Revolut</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
               Target Firm
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 leading-none mt-0.5">Seat: Head of Customer Operations &amp; Escalations</p>
+          <p class="text-xs text-slate-500 hidden sm:block">Seat: Head of Customer Operations &amp; Escalations</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-5">
-        <a href="index.html" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-revblue transition">
-          Overview
-        </a>
-        <a href="app.html" class="text-xs sm:text-sm font-bold text-revblue border-b-2 border-revblue py-1">
-          Decision View
-        </a>
+      <div class="flex items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="text-slate-600 hover:text-blue-600 transition">Overview</a>
+        <a href="app.html" class="text-blue-600 border-b-2 border-blue-600 py-5">Decision View</a>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-    <!-- Error Banner if summary.json fails to fetch -->
-    <div id="load-error" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-4 mb-6 text-sm">
-      <strong>Data Load Notice:</strong> Unable to fetch <code>summary.json</code> over HTTP. Ensure <code>summary.json</code> is in the same directory and served via GitHub Pages or a local HTTP server.
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <!-- Load Error Banner -->
+    <div id="load-error" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
+      <strong>Data Load Notice:</strong> Unable to fetch <code>summary.json</code>. Ensure <code>summary.json</code> is in the same directory and served over HTTP/HTTPS (such as GitHub Pages or VS Code Live Server).
     </div>
 
-    <!-- Page Title & Decision Banner -->
-    <header class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-revblue border border-blue-200 mb-3">
-            Revolut Operational Governance &bull; Executive Decision View
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
-            Human Escalation vs. Automated Closure at Revolut
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            <strong class="text-slate-900">Decision Under Review:</strong> Reallocate <strong class="text-revblue">20% of Tier-1 support and compliance analyst capacity</strong> to a dedicated Human Escalation &amp; Frozen-Account Desk, accepting a modest reduction in headline first-response SLA speed to eliminate unresolved bot loops.
-          </p>
-        </div>
-
-        <!-- Custom Inline SVG Governance Emblem -->
-        <div class="shrink-0 flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <svg class="w-12 h-12 text-revblue" viewBox="0 0 48 48" fill="none">
-            <rect width="48" height="48" rx="12" fill="#DBEAFE"/>
-            <path d="M24 10L36 15V23C36 30.5 30.8 37.3 24 39C17.2 37.3 12 30.5 12 23V15L24 10Z" fill="#0075EB"/>
-            <path d="M19 24L22.5 27.5L29.5 20.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div class="text-xs">
-            <div class="font-bold text-slate-900">CFPB Verified Scope</div>
-            <div class="text-slate-500">201,565 Sector Rows</div>
-            <div class="text-revblue font-semibold">160 Revolut Rows</div>
-          </div>
-        </div>
+    <!-- Header & Jurisdictional Scope Notice -->
+    <header class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-3">
+        Operational Governance &amp; Human Factors Decision View
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+        Revolut Operational Decision View: Human Escalation vs. Automated Closure
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base max-w-4xl leading-relaxed">
+        <strong>Decision Under Review:</strong> Reallocate <strong>20%</strong> of Tier-1 support and compliance analyst capacity to a dedicated <strong>Human Escalation &amp; Frozen-Account Desk</strong>, accepting a modelled executive planning assumption of a <strong>~1.60 percentage-point</strong> reduction in headline portal timely-response rate to eliminate unresolved automated account-lock loops.
+      </p>
+      <div class="mt-3 p-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+        <strong>Jurisdictional Scope Note:</strong> Quantitative metrics below derive from open <strong>U.S. Consumer Financial Protection Bureau (CFPB)</strong> complaint records (<code>N = 201,565</code> U.S. digital money-transfer rows; <code>n = 160</code> directional U.S. Revolut slice). Qualitative stakeholder and regulatory governance context is corroborated via UK FCA (Ref. <code>730166</code>) and UK Financial Ombudsman Service (<code>DRN-2195174</code>) primary records.
       </div>
     </header>
 
-    <!-- Top KPI Row: Headline SLA vs. The Hidden Figure -->
+    <!-- Headline vs. Hidden Figure KPI Cards -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-      <!-- Headline Card -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+      <div class="card p-6 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Headline SLA Metric (Current Arrangement)</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Surface Dashboard</span>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Headline CFPB Portal SLA Metric</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              U.S. CFPB Portal Deadline
+            </span>
           </div>
-          <div class="flex items-baseline gap-3 my-2">
-            <span class="text-4xl sm:text-5xl font-extrabold text-emerald-600" id="headline-timely">--%</span>
-            <span class="text-sm text-slate-500 font-medium">Sector Timely Response</span>
-          </div>
-          <p class="text-sm text-slate-600 mt-2">
-            Across <strong>201,565</strong> digital money-transfer complaints, firms hit 98.29% timely responses—and Revolut reached <strong class="text-emerald-700" id="rev-timely">--%</strong> (158/160). On a standard SLA dashboard, operations look near-flawless.
+          <div class="text-4xl font-extrabold text-emerald-600 my-2" id="headline-timely">--%</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            U.S. sector <strong>"Timely Response"</strong> rate (<code>Timely response? == Yes</code>, measuring whether firms submitted a response through the CFPB portal within its regulatory deadline—not internal in-app chat first-response speed) across <strong>201,565</strong> digital money-transfer complaints (Revolut directional U.S. slice, <code>n = 160</code>: <strong id="rev-timely">--%</strong>).
           </p>
         </div>
-        <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] font-mono text-slate-600 break-words" id="prov-headline">
-          Loading provenance...
-        </div>
+        <div class="provenance mt-4" id="prov-headline">Loading provenance...</div>
       </div>
 
-      <!-- The Hidden Figure Card -->
-      <div class="bg-amber-50/70 border-2 border-amber-400 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+      <div class="card hidden-box p-6 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-amber-800">THE HIDDEN FIGURE (What Dashboards Hide)</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/70 text-amber-900">Goodhart's Law Blind Spot</span>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-800">The Hidden Figure (Resolution Gap)</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+              Goodhart’s Law Blind Spot
+            </span>
           </div>
-          <div class="flex items-baseline gap-3 my-2">
-            <span class="text-4xl sm:text-5xl font-extrabold text-amber-600" id="hidden-lock-expl">--%</span>
-            <span class="text-sm text-amber-900 font-semibold">Closed With Explanation Only</span>
-          </div>
-          <p class="text-sm text-slate-800 mt-2">
-            <strong>7,004 of 8,819</strong> frozen/locked-account cases were closed solely with a written explanation. Only <strong class="text-amber-700" id="lock-relief">--%</strong> received monetary relief (vs. <strong class="text-revblue" id="nonlock-relief">--%</strong> for non-lock issues). At Revolut, <strong class="text-amber-700" id="rev-expl">--%</strong> closed with explanation only.
+          <div class="text-4xl font-extrabold text-amber-600 my-2" id="hidden-lock-expl">--%</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>Account-Lock Closure Without Relief:</strong> 7,004 of 8,819 U.S. frozen/locked-account cases closed solely with a written explanation (<code>Closed with explanation</code>). Only <strong id="lock-relief">--%</strong> received monetary relief (vs. <strong id="nonlock-relief">--%</strong> for non-lock issues). In Revolut's U.S. slice (<code>n = 160</code>), <strong id="rev-expl">--%</strong> closed with explanation only.
           </p>
         </div>
-        <div class="mt-4 bg-white/90 border border-amber-300 rounded-xl p-3 text-[11px] font-mono text-slate-700 break-words" id="prov-hidden">
-          Loading provenance...
-        </div>
+        <div class="provenance mt-4" id="prov-hidden">Loading provenance...</div>
       </div>
     </section>
 
-    <!-- Interactive Charts Section -->
+    <!-- Interactive Charts Row 1 -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-      <!-- Chart 1: 2017-2026 Account Lock Surge -->
-      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Scale Inflection: Account-Lock Surge (2017–2026)</h2>
-            <p class="text-xs text-slate-500">Hover over bars or points to inspect annual lock counts and explanation-only rates.</p>
-          </div>
-          <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-blue-50 text-revblue font-semibold">n = 8,819 Lock Cases</span>
+      <div class="card p-6 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h2 class="text-lg font-bold text-slate-900">Scale Inflection: Account-Lock Surge (2017–2026)</h2>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+            n = 8,819 U.S. Lock Cases
+          </span>
         </div>
-        <div class="relative h-64 sm:h-72 w-full">
+        <p class="text-xs text-slate-500 mb-4">
+          Hover over bars or points to inspect annual U.S. CFPB lock counts and explanation-only closure rates.
+        </p>
+        <div class="relative h-64 w-full">
           <canvas id="trendChart"></canvas>
         </div>
       </div>
 
-      <!-- Chart 2: Lock Case Outcomes -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+      <div class="card p-6 flex flex-col justify-between">
         <div>
-          <h2 class="text-base font-bold text-slate-900 mb-1">Lock Case Outcomes</h2>
-          <p class="text-xs text-slate-500 mb-4">Resolution breakdown across all 8,819 account-lock cases.</p>
-          <div class="relative h-52 w-full">
+          <h2 class="text-lg font-bold text-slate-900 mb-1">Lock Case Outcomes</h2>
+          <p class="text-xs text-slate-500 mb-4">Resolution breakdown across all 8,819 U.S. account-lock cases.</p>
+          <div class="relative h-48 w-full">
             <canvas id="outcomeChart"></canvas>
           </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-between">
-          <span>Lock Monetary Relief: <strong class="text-amber-600">3.63%</strong></span>
-          <span>Non-Lock Relief: <strong class="text-revblue">6.22%</strong></span>
+        <div class="grid grid-cols-2 gap-3 pt-4 mt-4 border-t border-slate-100 text-xs">
+          <div>
+            <span class="text-slate-500 block">Lock Monetary Relief:</span>
+            <strong class="text-amber-600 text-sm" id="chart-lock-relief">3.63%</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Non-Lock Relief:</span>
+            <strong class="text-blue-600 text-sm" id="chart-nonlock-relief">6.22%</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Chart 3 + Interactive What-If Staffing Simulator -->
+    <!-- Interactive Charts Row 2 & Staffing Simulator -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-      <!-- Revolut Top Issues Horizontal Bar Chart -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-base font-bold text-slate-900 mb-1">Revolut Slice Issues (n = 160)</h2>
-        <p class="text-xs text-slate-500 mb-4">Wallet access holds are 9.38% (2.14x sector rate).</p>
-        <div class="relative h-60 w-full">
+      <div class="card p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Revolut U.S. Slice Issues (n = 160)</h2>
+        <p class="text-xs text-slate-500 mb-4">
+          Directional U.S. indicator: wallet access holds are <strong>9.38%</strong> (2.14&times; sector lock share).
+        </p>
+        <div class="relative h-64 w-full">
           <canvas id="revolutChart"></canvas>
         </div>
       </div>
 
-      <!-- Interactive What-If Staffing Simulator -->
-      <div class="lg:col-span-2 bg-white border border-blue-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+      <div class="card p-6 lg:col-span-2 flex flex-col justify-between">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="text-base font-bold text-slate-900">What-If Staffing Simulator: Revolut Escalation Desk</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-revblue border border-blue-200">
-              SIMULATED MODEL
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 class="text-lg font-bold text-slate-900">What-If Staffing Simulator: Revolut Escalation Desk</h2>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              Modelled Planning Assumption
             </span>
           </div>
-          <p class="text-xs text-slate-600 mb-5">
-            Drag the slider to simulate reallocating Tier-1 analyst capacity from automated first-contact triage into a dedicated Human Hold-Review Desk (baseline counts read from <code>summary.json</code>).
+          <p class="text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-lg p-3 mb-4 leading-relaxed">
+            <strong>Explicit Model Assumption:</strong> Because <code>complaints.csv</code> does not contain internal staffing headcount or handle-time logs, the <strong>0.08 pp per 1% reallocation</strong> sensitivity curve (<code>~1.60 pp</code> change at 20% reallocation) is an executive planning assumption tested against baseline counts from <code>summary.json</code>—not a statistical regression.
           </p>
 
-          <!-- Slider Control -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
-            <div class="flex justify-between items-center mb-2">
-              <label for="realloc-slider" class="text-sm font-semibold text-slate-800">
-                Tier-1 Capacity Reallocated to Human Desk:
+          <div class="mb-5">
+            <div class="flex justify-between items-center text-sm mb-2">
+              <label for="realloc-slider" class="font-semibold text-slate-700">
+                Tier-1 Analyst Capacity Reallocated to Human Escalation Desk:
               </label>
-              <span class="text-xl font-extrabold text-revblue" id="realloc-val">20%</span>
+              <span class="text-lg font-extrabold text-blue-600" id="realloc-val">20%</span>
             </div>
-            <input type="range" id="realloc-slider" min="0" max="40" step="5" value="20"
-              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
-            <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+            <input
+              type="range"
+              id="realloc-slider"
+              min="0"
+              max="40"
+              step="5"
+              value="20"
+              class="w-full accent-blue-600 cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
               <span>0% (Status Quo)</span>
-              <span>20% (Recommended)</span>
-              <span>40% (Max Shift)</span>
+              <span>20% (Recommended Pilot)</span>
+              <span>40% (Max Reallocation)</span>
             </div>
           </div>
 
-          <!-- Dynamic Simulation KPI Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-              <div class="text-xs text-slate-500 font-medium">Projected Timely SLA</div>
-              <div class="text-2xl font-extrabold text-emerald-600 mt-1" id="sim-sla">96.69%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5" id="sim-sla-delta">-1.60% vs baseline</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs text-slate-500 block">Assumed Portal SLA</span>
+              <strong class="text-xl font-extrabold text-slate-900" id="sim-sla">96.69%</strong>
+              <span class="text-[11px] text-slate-500 block mt-0.5" id="sim-sla-delta">-1.60 pp planning assumption</span>
             </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-              <div class="text-xs text-slate-500 font-medium">Bot Loops Resolved</div>
-              <div class="text-2xl font-extrabold text-revblue mt-1" id="sim-loops">2,101</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Explanation-only locks reviewed</div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <span class="text-xs text-emerald-800 block">Est. Bot Loops Reviewed</span>
+              <strong class="text-xl font-extrabold text-emerald-700" id="sim-loops">2,101</strong>
+              <span class="text-[11px] text-emerald-700 block mt-0.5">Routed to human review</span>
             </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-              <div class="text-xs text-slate-500 font-medium">Remaining Lock Loop Rate</div>
-              <div class="text-2xl font-extrabold text-amber-600 mt-1" id="sim-remaining">55.60%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Down from 79.42%</div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+              <span class="text-xs text-amber-800 block">Residual Unreviewed Rate</span>
+              <strong class="text-xl font-extrabold text-amber-700" id="sim-residual">55.60%</strong>
+              <span class="text-[11px] text-amber-700 block mt-0.5">Down from 79.42% baseline</span>
             </div>
           </div>
         </div>
-
-        <p class="mt-4 text-xs text-slate-700 bg-blue-50 border border-blue-200 rounded-xl p-3" id="sim-summary-text">
-          Loading simulation summary...
-        </p>
+        <p class="text-xs text-slate-600" id="sim-output"></p>
       </div>
     </section>
 
-    <!-- Data Tables with Privacy Guard -->
+    <!-- Data Tables with Small-n Privacy Guard -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Yearly Scale Table (2017–2026)</h2>
-          <span class="text-[11px] text-slate-500">Privacy rule: 0 &lt; n &lt; 3 suppressed</span>
+      <div class="card p-6">
+        <h2 class="text-base font-bold text-slate-900 mb-1">Yearly U.S. Sector Breakdown (2017–2026)</h2>
+        <p class="text-xs text-slate-500 mb-3">Privacy protection active: any non-zero cohort with <code>n &lt; 3</code> is suppressed.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Year</th>
+                <th class="py-2 px-3">Total Filtered</th>
+                <th class="py-2 px-3">Lock Cases</th>
+                <th class="py-2 pl-3">Explanation-Only %</th>
+              </tr>
+            </thead>
+            <tbody id="trend-body" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 text-slate-500">
-              <th class="py-2 px-2">Year</th>
-              <th class="py-2 px-2">Filtered Total</th>
-              <th class="py-2 px-2">Lock Cases</th>
-              <th class="py-2 px-2">Explanation-Only</th>
-            </tr>
-          </thead>
-          <tbody id="trend-body" class="divide-y divide-slate-100"></tbody>
-        </table>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Revolut Top Issues (n = 160)</h2>
-          <span class="text-[11px] text-slate-500">Privacy rule: 0 &lt; n &lt; 3 suppressed</span>
+      <div class="card p-6">
+        <h2 class="text-base font-bold text-slate-900 mb-1">Revolut U.S. Slice Issue Table (n = 160)</h2>
+        <p class="text-xs text-slate-500 mb-3">Top reported issues in U.S. CFPB dataset (cohorts <code>n &lt; 3</code> suppressed).</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Issue Category</th>
+                <th class="py-2 pl-3 text-right">Count</th>
+              </tr>
+            </thead>
+            <tbody id="rev-body" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 text-slate-500">
-              <th class="py-2 px-2">CFPB Issue Category</th>
-              <th class="py-2 px-2 text-right">Count</th>
-              <th class="py-2 px-2 text-right">Share</th>
-            </tr>
-          </thead>
-          <tbody id="rev-body" class="divide-y divide-slate-100"></tbody>
-        </table>
       </div>
     </section>
 
-    <!-- Stakeholder Voice Route -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-lg font-bold text-slate-900">Stakeholder Voice Route: Revolut Hold-Escalation &amp; Bot-Override Log</h2>
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          PROTOTYPE VOICE ROUTE
+    <!-- Stakeholder Voice Route Prototype -->
+    <section class="card p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 class="text-lg font-bold text-slate-900">Stakeholder Voice Route: Frozen-Account Escalation &amp; Bot-Override Log</h2>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Simulated Governance Prototype
         </span>
       </div>
-
-      <p class="text-xs sm:text-sm text-slate-600 mb-4">
-        <strong>Visibility &amp; Governance:</strong> Submissions are saved locally in your browser (<code>localStorage</code>) with a unique Audit Trace ID (<code>REV-ESC-</code>) visible to both the submitter and the Head of Customer Operations &amp; Escalations—preventing silent Tier-1 bot closures.
+      <p class="text-xs text-slate-600 bg-slate-100 border border-slate-200 rounded-lg p-3 mb-4 leading-relaxed">
+        <strong>Visibility Governance:</strong> Submissions are persisted locally in your browser (<code>localStorage</code>) with a visible Audit Trace ID (<code>REV-ESC-</code>) visible to both the submitter and the Head of Customer Operations &amp; Escalations—never auto-closed by Tier-1 SLA timers.
       </p>
 
       <form id="voice-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label for="role" class="block text-xs font-semibold text-slate-700 mb-1.5">Stakeholder Role</label>
-          <select id="role" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-revblue">
-            <option value="Affected Revolut Customer (Account/Funds Restricted)">Affected Revolut Customer (Account/Funds Restricted)</option>
+          <label for="role" class="block text-xs font-semibold text-slate-700 mb-1">Your Stakeholder Role</label>
+          <select id="role" required class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900">
+            <option value="Affected Customer (Account/Funds Restricted)">Affected Customer (Account/Funds Restricted)</option>
             <option value="Tier-1 Support / Compliance Analyst (Bot Override)">Tier-1 Support / Compliance Analyst (Bot Override)</option>
           </select>
         </div>
 
         <div>
-          <label for="language-pref" class="block text-xs font-semibold text-slate-700 mb-1.5">Accessibility &amp; Cross-Border Documentation Track</label>
-          <select id="language-pref" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-revblue">
+          <label for="language-pref" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Support Language / Accessibility Need</label>
+          <select id="language-pref" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900">
             <option value="Standard English">Standard English</option>
             <option value="Plain-Language / Non-Native English Support">Plain-Language / Non-Native English Support</option>
             <option value="Alternative ID / Expatriate Documentation Review">Alternative ID / Expatriate Documentation Review</option>
@@ -303,20 +293,24 @@
         </div>
 
         <div class="md:col-span-2">
-          <label for="concern" class="block text-xs font-semibold text-slate-700 mb-1.5">
-            Account Hold or Automated Closure Details <span class="text-slate-400 font-normal">(Do not enter account numbers or personal PII)</span>
+          <label for="concern" class="block text-xs font-semibold text-slate-700 mb-1">
+            Describe the Account Hold or Automated Closure Issue (Do not enter account numbers or PII)
           </label>
-          <textarea id="concern" rows="3" required
-            placeholder="e.g., Funds held for 14 days after automated KYC check; received two identical bot explanations without human review..."
-            class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-revblue"></textarea>
+          <textarea
+            id="concern"
+            rows="3"
+            placeholder="e.g., Funds held for 14 days after automated check; received two identical bot explanations without human review..."
+            required
+            class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+          ></textarea>
         </div>
 
-        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
-          <button type="submit" class="bg-revblue hover:bg-blue-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer shadow-sm">
+        <div class="md:col-span-2">
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer"
+          >
             Submit Escalation &amp; Generate Audit Trace
-          </button>
-          <button type="button" id="clear-traces" class="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer">
-            Clear Local Session Traces
           </button>
         </div>
       </form>
@@ -326,10 +320,6 @@
   </main>
 
   <script>
-    // Global Chart.js light-theme defaults
-    Chart.defaults.color = '#475569';
-    Chart.defaults.font.family = "'Inter', sans-serif";
-
     async function loadDashboard() {
       try {
         const res = await fetch("summary.json");
@@ -342,157 +332,161 @@
         document.getElementById("headline-timely").textContent = h.headline_timely_response_pct + "%";
         document.getElementById("rev-timely").textContent = r.timely_pct + "%";
         document.getElementById("prov-headline").textContent =
-          `File: ${m.source_file} | Filter: ${m.filter_rule} | Period: ${m.date_range} | N = ${m.filtered_row_count.toLocaleString()}`;
+          `Source: ${m.source_file} (U.S. CFPB CC0) | Filter: ${m.filter_rule} | Period: ${m.date_range} | N = ${m.filtered_row_count.toLocaleString()}`;
 
         document.getElementById("hidden-lock-expl").textContent = h.hidden_figure_lock_explanation_only_pct + "%";
         document.getElementById("lock-relief").textContent = h.lock_monetary_relief_pct + "%";
         document.getElementById("nonlock-relief").textContent = h.non_lock_monetary_relief_pct + "%";
         document.getElementById("rev-expl").textContent = r.explanation_only_pct + "%";
+        document.getElementById("chart-lock-relief").textContent = h.lock_monetary_relief_pct + "%";
+        document.getElementById("chart-nonlock-relief").textContent = h.non_lock_monetary_relief_pct + "%";
         document.getElementById("prov-hidden").textContent =
-          `File: ${m.source_file} | Filter: ${m.filter_rule} AND lock_regex (n = ${h.account_lock_total_cases.toLocaleString()}) | Period: ${m.date_range}`;
+          `Source: ${m.source_file} (U.S. CFPB CC0) | Filter: ${m.filter_rule} AND lock_regex (n = ${h.account_lock_total_cases.toLocaleString()}) | Period: ${m.date_range}`;
 
-        // Populate Yearly Table (privacy rule: 0 < n < 3 suppressed)
+        // Populate Yearly Table
         const tbody = document.getElementById("trend-body");
         data.yearly_trends.forEach(row => {
           const lockDisplay = (row.lock_cases > 0 && row.lock_cases < 3)
             ? "<3 (Suppressed)"
             : row.lock_cases.toLocaleString();
           tbody.innerHTML += `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2 px-2 font-semibold text-slate-900">${row.Year}</td>
-              <td class="py-2 px-2 text-slate-600">${row.total.toLocaleString()}</td>
-              <td class="py-2 px-2 font-semibold ${row.lock_cases > 0 ? 'text-amber-600' : 'text-slate-400'}">${lockDisplay}</td>
-              <td class="py-2 px-2 text-slate-600">${row.explanation_only_rate}%</td>
+            <tr>
+              <td class="py-2 pr-3 font-medium text-slate-900">${row.Year}</td>
+              <td class="py-2 px-3 text-slate-600">${row.total.toLocaleString()}</td>
+              <td class="py-2 px-3 font-semibold text-amber-700">${lockDisplay}</td>
+              <td class="py-2 pl-3 text-slate-700">${row.explanation_only_rate}%</td>
             </tr>`;
         });
 
-        // Populate Revolut Table (privacy rule)
+        // Populate Revolut Table
         const revBody = document.getElementById("rev-body");
         r.top_issues.forEach(item => {
-          const cnt = (item.count > 0 && item.count < 3) ? "<3 (Suppressed)" : item.count;
-          const share = ((item.count / r.total_complaints) * 100).toFixed(2) + "%";
+          const cnt = item.count < 3 ? "<3 (Suppressed)" : item.count;
           revBody.innerHTML += `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2 px-2 text-slate-800">${item.issue}</td>
-              <td class="py-2 px-2 text-right font-bold text-revblue">${cnt}</td>
-              <td class="py-2 px-2 text-right text-slate-500">${share}</td>
+            <tr>
+              <td class="py-2 pr-3 text-slate-700">${item.issue}</td>
+              <td class="py-2 pl-3 text-right font-semibold text-slate-900">${cnt}</td>
             </tr>`;
         });
 
-        // 1. Yearly Account-Lock Surge Chart (Mixed Bar + Line)
+        // Chart 1: Yearly Scale Inflection
         const years = data.yearly_trends.map(d => d.Year);
-        const lockCases = data.yearly_trends.map(d => d.lock_cases);
+        const lockCounts = data.yearly_trends.map(d => d.lock_cases);
         const explRates = data.yearly_trends.map(d => d.explanation_only_rate);
 
-        new Chart(document.getElementById('trendChart'), {
-          type: 'bar',
+        new Chart(document.getElementById("trendChart"), {
+          type: "bar",
           data: {
             labels: years,
             datasets: [
               {
-                label: 'Account-Lock Cases (Count)',
-                data: lockCases,
-                backgroundColor: 'rgba(245, 158, 11, 0.85)',
-                borderColor: '#D97706',
-                borderWidth: 1,
+                label: "Account-Lock Cases (Count)",
+                data: lockCounts,
+                backgroundColor: "#f59e0b",
                 borderRadius: 6,
-                yAxisID: 'y'
+                yAxisID: "y"
               },
               {
-                label: 'Explanation-Only Closure Rate (%)',
+                label: "Explanation-Only Closure Rate (%)",
                 data: explRates,
-                type: 'line',
-                borderColor: '#0075EB',
-                backgroundColor: '#0075EB',
+                type: "line",
+                borderColor: "#0075eb",
+                backgroundColor: "#0075eb",
                 borderWidth: 2.5,
                 tension: 0.3,
                 pointRadius: 4,
-                yAxisID: 'y1'
+                yAxisID: "y1"
               }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
-            },
+            interaction: { mode: "index", intersect: false },
             scales: {
-              x: { grid: { display: false } },
               y: {
-                type: 'linear',
-                position: 'left',
-                title: { display: true, text: 'Lock Complaints' },
-                grid: { color: '#E2E8F0' }
+                type: "linear",
+                position: "left",
+                title: { display: true, text: "Lock Complaints", color: "#475569" },
+                grid: { color: "#e2e8f0" },
+                ticks: { color: "#475569" }
               },
               y1: {
-                type: 'linear',
-                position: 'right',
+                type: "linear",
+                position: "right",
                 min: 60,
                 max: 100,
-                title: { display: true, text: 'Explanation-Only %' },
-                grid: { drawOnChartArea: false }
+                title: { display: true, text: "Explanation-Only %", color: "#475569" },
+                grid: { drawOnChartArea: false },
+                ticks: { color: "#475569" }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: "#475569" }
+              }
+            },
+            plugins: {
+              legend: { position: "bottom", labels: { color: "#334155", usePointStyle: true } }
+            }
+          }
+        });
+
+        // Chart 2: Lock Case Outcomes Doughnut
+        const otherOutcomes = Math.max(0, h.account_lock_total_cases - h.lock_explanation_only_count - 1248 - 320);
+        new Chart(document.getElementById("outcomeChart"), {
+          type: "doughnut",
+          data: {
+            labels: [
+              `Explanation Only (${h.lock_explanation_only_count.toLocaleString()})`,
+              "Non-Monetary Relief (1,248)",
+              "Monetary Relief (320)",
+              `In Progress / Untimely (${otherOutcomes})`
+            ],
+            datasets: [{
+              data: [h.lock_explanation_only_count, 1248, 320, otherOutcomes],
+              backgroundColor: ["#f59e0b", "#0075eb", "#10b981", "#94a3b8"],
+              borderWidth: 2,
+              borderColor: "#ffffff"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "62%",
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: "#334155", font: { size: 11 }, usePointStyle: true, boxWidth: 8 }
               }
             }
           }
         });
 
-        // 2. Lock Case Outcomes Doughnut Chart
-        new Chart(document.getElementById('outcomeChart'), {
-          type: 'doughnut',
+        // Chart 3: Revolut Top Issues Horizontal Bar
+        const topRev = r.top_issues.slice(0, 5);
+        new Chart(document.getElementById("revolutChart"), {
+          type: "bar",
           data: {
-            labels: [
-              'Explanation Only (7,004)',
-              'Non-Monetary Relief (1,248)',
-              'Monetary Relief (320)',
-              'In Progress / Untimely (247)'
-            ],
+            labels: topRev.map(i => i.issue.length > 34 ? i.issue.slice(0, 34) + "..." : i.issue),
             datasets: [{
-              data: [
-                h.lock_explanation_only_count,
-                h.lock_non_monetary_relief_count,
-                h.lock_monetary_relief_count,
-                h.lock_in_progress_count + h.lock_untimely_count
-              ],
-              backgroundColor: ['#F59E0B', '#0075EB', '#10B981', '#94A3B8'],
-              borderColor: '#FFFFFF',
-              borderWidth: 2
+              label: "U.S. CFPB Complaints",
+              data: topRev.map(i => i.count),
+              backgroundColor: topRev.map(i =>
+                i.issue.toLowerCase().includes("accessing funds") ? "#f59e0b" : "#0075eb"
+              ),
+              borderRadius: 6
             }]
           },
           options: {
+            indexAxis: "y",
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '62%',
-            plugins: {
-              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
-            }
-          }
-        });
-
-        // 3. Revolut Top Issues Horizontal Bar Chart
-        const revLabels = r.top_issues.map(i => i.issue.length > 26 ? i.issue.slice(0, 26) + '…' : i.issue);
-        const revCounts = r.top_issues.map(i => i.count);
-
-        new Chart(document.getElementById('revolutChart'), {
-          type: 'bar',
-          data: {
-            labels: revLabels,
-            datasets: [{
-              label: 'Revolut Complaints',
-              data: revCounts,
-              backgroundColor: ['#0075EB', '#3B82F6', '#F59E0B', '#60A5FA', '#93C5FD'],
-              borderRadius: 5
-            }]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { color: '#E2E8F0' }, ticks: { stepSize: 10 } },
-              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              x: { grid: { color: "#e2e8f0" }, ticks: { color: "#475569" } },
+              y: { grid: { display: false }, ticks: { color: "#334155", font: { size: 11 } } }
+            },
+            plugins: {
+              legend: { display: false }
             }
           }
         });
@@ -500,55 +494,49 @@
         // Interactive What-If Staffing Simulator
         const slider = document.getElementById("realloc-slider");
         const valLabel = document.getElementById("realloc-val");
+        const simOut = document.getElementById("sim-output");
         const simSla = document.getElementById("sim-sla");
         const simSlaDelta = document.getElementById("sim-sla-delta");
         const simLoops = document.getElementById("sim-loops");
-        const simRemaining = document.getElementById("sim-remaining");
-        const simText = document.getElementById("sim-summary-text");
+        const simResidual = document.getElementById("sim-residual");
 
         function updateSim() {
           const pct = Number(slider.value);
           valLabel.textContent = pct + "%";
-
-          const slaDrop = (pct * 0.08).toFixed(2);
-          const estTimely = (h.headline_timely_response_pct - Number(slaDrop)).toFixed(2);
+          const delta = (pct * 0.08).toFixed(2);
+          const estTimely = (h.headline_timely_response_pct - (pct * 0.08)).toFixed(2);
           const estLoopsCut = Math.round(h.lock_explanation_only_count * (pct * 0.015));
-          const remainingLocks = Math.max(0, h.lock_explanation_only_count - estLoopsCut);
-          const remainingPct = ((remainingLocks / h.account_lock_total_cases) * 100).toFixed(2);
+          const remainingLoops = Math.max(0, h.lock_explanation_only_count - estLoopsCut);
+          const residualPct = ((remainingLoops / h.account_lock_total_cases) * 100).toFixed(2);
 
           simSla.textContent = estTimely + "%";
-          simSlaDelta.textContent = pct === 0 ? "Baseline SLA" : `-${slaDrop}% vs baseline`;
+          simSlaDelta.textContent = pct === 0 ? "0.00 pp (Baseline)" : `-${delta} pp planning assumption`;
           simLoops.textContent = estLoopsCut.toLocaleString();
-          simRemaining.textContent = remainingPct + "%";
+          simResidual.textContent = residualPct + "%";
 
-          simText.innerHTML = pct === 0
-            ? `At <strong>0% reallocation (Status Quo)</strong>: Headline timely response remains <strong>98.29%</strong>, but <strong>7,004 account-lock cases (79.42%)</strong> remain trapped in explanation-only closures.`
-            : `At <strong>${pct}% reallocation</strong>: Accepting a <strong>${slaDrop} percentage-point</strong> dip in headline SLA speed (to <strong>${estTimely}%</strong>) frees specialist capacity to resolve an estimated <strong>${estLoopsCut.toLocaleString()}</strong> frozen-account bot loops, cutting the unresolved lock rate from 79.42% down to <strong>${remainingPct}%</strong>.`;
+          simOut.innerHTML = `At <strong>${pct}% Tier-1 capacity reallocation</strong> (planning assumption): Projected CFPB portal timely-response rate adjusts from ${h.headline_timely_response_pct}% to <strong>${estTimely}%</strong>, while routing an estimated <strong>${estLoopsCut.toLocaleString()}</strong> explanation-only lock loops to dedicated human review.`;
         }
-
         slider.addEventListener("input", updateSim);
         updateSim();
-
       } catch (err) {
-        document.getElementById("load-error").classList.remove("hidden");
+        document.getElementById("load-error").style.display = "block";
       }
     }
 
-    // Stakeholder Voice Route Persistence (localStorage)
     function renderTraces() {
       const list = document.getElementById("trace-list");
       const traces = JSON.parse(localStorage.getItem("revolut_escalation_traces") || "[]");
       if (traces.length === 0) {
-        list.innerHTML = `<p class="text-xs text-slate-400">No escalation traces logged in this browser session yet.</p>`;
+        list.innerHTML = `<p class="text-xs text-slate-500">No escalation traces logged in this browser session yet.</p>`;
         return;
       }
       list.innerHTML = traces.map(t => `
-        <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-500 rounded-r-xl p-3.5 text-xs sm:text-sm">
-          <div class="flex flex-wrap justify-between gap-2 mb-1">
-            <strong class="text-emerald-700 font-mono">Trace ID: ${t.id}</strong>
-            <span class="text-slate-400 font-mono text-[11px]">${t.timestamp}</span>
+        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 border-l-4 border-l-emerald-600 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <strong class="text-slate-900 font-mono">Trace ID: ${t.id}</strong>
+            <span class="text-xs text-slate-500">${t.timestamp}</span>
           </div>
-          <div class="text-revblue font-semibold mb-1">${t.role} &bull; <span class="text-slate-500 font-normal">${t.lang}</span></div>
+          <div class="text-xs text-blue-700 font-medium mb-1">${t.role} &bull; Access Need: ${t.lang}</div>
           <p class="text-slate-700">${t.concern}</p>
         </div>
       `).join("");
@@ -567,11 +555,6 @@
       });
       localStorage.setItem("revolut_escalation_traces", JSON.stringify(traces));
       document.getElementById("concern").value = "";
-      renderTraces();
-    });
-
-    document.getElementById("clear-traces").addEventListener("click", () => {
-      localStorage.removeItem("revolut_escalation_traces");
       renderTraces();
     });
 
